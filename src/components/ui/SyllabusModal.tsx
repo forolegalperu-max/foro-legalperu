@@ -116,12 +116,24 @@ export function SyllabusModal({ course, onClose }: SyllabusModalProps) {
                     </h3>
                     <ol className="mt-3 space-y-4">
                       {course.schedule.map((session) => (
-                        <li key={session.date} className="border-l-2 border-coral/40 pl-4">
+                        <li key={`${session.date}-${session.time}`} className="border-l-2 border-coral/40 pl-4">
                           <span className="text-xs font-semibold text-ink">
                             {session.date} · {session.time}
                           </span>
-                          <span className="mt-1 block text-sm text-ink">{session.topic}</span>
-                          <span className="mt-0.5 block text-xs font-semibold text-navy">{session.speaker}</span>
+                          <span className="mt-1 block text-sm font-semibold text-ink">{session.topic}</span>
+                          {session.topics && (
+                            <ul className="mt-2 space-y-1.5">
+                              {session.topics.map((topic) => (
+                                <li key={topic} className="flex items-start gap-2 text-sm text-ink-muted">
+                                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-coral" aria-hidden />
+                                  {topic}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          {session.speaker && (
+                            <span className="mt-1 block text-xs font-semibold text-navy">{session.speaker}</span>
+                          )}
                         </li>
                       ))}
                     </ol>
@@ -156,6 +168,21 @@ export function SyllabusModal({ course, onClose }: SyllabusModalProps) {
                       </a>
                     )}
                   </div>
+                )}
+
+                {course.requirements && (
+                  <section className="mt-6" aria-labelledby="syllabus-requirements">
+                    <h3 id="syllabus-requirements" className="text-xs font-bold uppercase tracking-widest text-coral">
+                      Ten listo antes del curso
+                    </h3>
+                    <ul className="mt-3 space-y-2">
+                      {course.requirements.map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-sm text-ink">
+                          <Check size={16} className="mt-0.5 shrink-0 text-navy" /> {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
                 )}
 
                 {course.benefits.length > 0 && (

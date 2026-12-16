@@ -1,4 +1,4 @@
-import { Briefcase, FileSignature, Fingerprint, Landmark, Play, ShieldCheck, type LucideIcon } from 'lucide-react';
+import { Briefcase, FileSignature, Fingerprint, Landmark, Play, ShieldCheck, Sparkles, type LucideIcon } from 'lucide-react';
 import type { Course, CourseArea } from '../../data/courses';
 
 const areaStyle: Record<CourseArea, { gradient: string; Icon: LucideIcon }> = {
@@ -7,6 +7,7 @@ const areaStyle: Record<CourseArea, { gradient: string; Icon: LucideIcon }> = {
   Compliance: { gradient: 'from-coral-dark via-coral to-coral-light', Icon: ShieldCheck },
   Contratos: { gradient: 'from-navy-light via-navy to-ink', Icon: FileSignature },
   'Práctica Judicial': { gradient: 'from-ink via-navy to-coral-dark', Icon: Landmark },
+  'Tecnología e IA': { gradient: 'from-navy via-coral-dark to-coral', Icon: Sparkles },
 };
 
 // Portada de un curso: usa `course.cover` si existe; si no, genera una con el color y el

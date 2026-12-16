@@ -15,14 +15,21 @@ import empresarialIICover from '../assets/curso-empresarial-ii.jpg';
 import empresarialIITemario from '../assets/temario-empresarial-ii.jpg';
 import inmobiliarioCover from '../assets/curso-inmobiliario-contratos.jpg';
 import inmobiliarioTemario from '../assets/temario-inmobiliario-contratos.jpg';
+import claudeCover from '../assets/curso-claude-ia.jpg';
+import claudeTemario from '../assets/temario-claude-ia.jpg';
+import contratosEmpCover from '../assets/curso-contratos-empresariales.jpg';
+import contratosEmpTemario from '../assets/temario-contratos-empresariales.jpg';
 
-export type CourseArea = 'Corporativo' | 'Compliance' | 'Contratos' | 'Práctica Judicial' | 'Penal';
+export type CourseArea = 'Corporativo' | 'Compliance' | 'Contratos' | 'Práctica Judicial' | 'Penal' | 'Tecnología e IA';
 
 export interface ScheduleSession {
   date: string; // texto a mostrar, ej. "29 de julio"
   time: string;
   topic: string;
-  speaker: string;
+  // Ponente de la sesión (opcional).
+  speaker?: string;
+  // Puntos del contenido de la sesión (se muestran como lista en la ventana "Temario").
+  topics?: string[];
 }
 
 export interface PricingTier {
@@ -56,6 +63,8 @@ export interface Course {
   // sesiones/ponentes, tarifas escalonadas, inscripción externa).
   schedule?: ScheduleSession[];
   contentModules?: string[];
+  // Lo que el alumno debe tener listo antes del curso (laptop, cuentas, etc.).
+  requirements?: string[];
   pricingTiers?: PricingTier[];
   // Tarifas aplicables después de vencer la preventa (mismo formato que pricingTiers).
   regularPricingTiers?: PricingTier[];
@@ -81,57 +90,180 @@ export interface Course {
 
 export const courses: Course[] = [
   {
+    id: 'taller-contratos-empresariales',
+    cover: contratosEmpCover,
+    syllabusImage: contratosEmpTemario,
+    name: 'Taller Práctico: Contratos Empresariales',
+    area: 'Contratos',
+    summary: 'Aprende a revisar y negociar los contratos que una empresa firma en el día a día con sus proveedores y clientes.',
+    description:
+      'Aprende a revisar y negociar los contratos que una empresa firma en el día a día con sus proveedores y clientes. Verás cómo armar contratos con proveedores y clientes, cuándo basta una orden de compra y qué cláusulas especiales protegen a la empresa, y lo pondrás en práctica revisando un contrato de suministro y uno de distribución.',
+    startDate: '2026-12-19',
+    duration: '2 horas',
+    modality: 'Online en vivo',
+    sessions: 1,
+    price: 25,
+    currency: 'PEN',
+    featured: false,
+    level: 'Intermedio',
+    benefits: [
+      'Grabación de la sesión (acceso por 6 meses)',
+      'Constancia de participación de Foro Legal',
+      'Modelos de contratos',
+      'Espacio de preguntas con el ponente',
+    ],
+    schedule: [
+      {
+        date: 'Sábado 19 de diciembre',
+        time: '8:00 p. m. – 10:00 p. m.',
+        topic: 'Taller práctico en vivo por Google Meet',
+        speaker: 'Gerardo Guzmán',
+      },
+    ],
+    contentModules: [
+      'Cómo contrata una empresa',
+      'Contratos con proveedores',
+      'Órdenes de compra',
+      'Contratos con clientes',
+      'Cláusulas especiales',
+      'Errores frecuentes',
+      'Práctica y preguntas',
+    ],
+    externalSyllabusUrl: 'https://canva.link/oihkqxtvapyf83r',
+    formUrl: 'https://forms.gle/p7sqLa5Z9GxkoieT7',
+    contactPhones: ['+51 946 765 063'],
+  },
+  {
+    id: 'curso-claude-videos-web-ia',
+    cover: claudeCover,
+    syllabusImage: claudeTemario,
+    name: 'Curso Práctico de Claude: Crea tus Videos y tu Página Web con IA',
+    area: 'Tecnología e IA',
+    summary: 'Aprende a crear tus videos para TikTok y Reels y tu propia página web con Claude, la IA de Anthropic, paso a paso y en vivo.',
+    description:
+      '¿Quieres crear contenido y tener tu propia web sin pagarle a un editor ni a un programador? Aprende a hacerlo con Claude, la IA de Anthropic, paso a paso y en vivo. No necesitas experiencia previa. Al terminar tendrás tu video editado y listo para TikTok o Reels, y tu página web publicada, con un link para compartir.',
+    startDate: '2026-12-27',
+    duration: 'Full day · 2 sesiones',
+    modality: 'Online en vivo',
+    sessions: 2,
+    price: 45,
+    currency: 'PEN',
+    featured: false,
+    level: 'Introductorio',
+    benefits: [
+      'Acceso a las 2 sesiones en vivo',
+      'Plantilla de carpeta para Claude Code',
+      'Banco de 30 ideas de temas para videos',
+      'Paquete de prompts listos para copiar',
+      'Grupo de WhatsApp para dudas',
+    ],
+    requirements: [
+      'Laptop con Windows o Mac y buena conexión a internet',
+      'Celular con cámara para grabar tu video',
+      'Una cuenta de Gmail',
+      'Claude Pro (US$ 20 al mes) para la práctica en clase; si aún no lo tienes, igual puedes llevar el curso y practicar después',
+      'No necesitas experiencia previa',
+    ],
+    schedule: [
+      {
+        date: 'Domingo 27 de diciembre',
+        time: '10:00 a. m. – 12:00 m.',
+        topic: 'Sesión 1 · Tus videos con IA',
+        topics: [
+          'Claude desde cero: chat, proyectos, Claude Code y uso responsable',
+          'Tu carpeta de contenido y guiones con gancho',
+          'Grabación con el celular: luz, audio y encuadre vertical',
+          'Edición con Claude Code: cortes, subtítulos, título y zoom',
+          'Práctica: editas tu video y preparas descripción y hashtags',
+        ],
+      },
+      {
+        date: 'Domingo 27 de diciembre',
+        time: '1:00 p. m. – 3:00 p. m.',
+        topic: 'Sesión 2 · Tu página web con IA',
+        topics: [
+          'Qué debe tener tu web y textos claros con Claude',
+          'Diseño: colores, fotos, logo, versión móvil y WhatsApp',
+          'Tu web en regla: política de privacidad y Google',
+          'Publicación con GitHub y Vercel, con actualizaciones automáticas',
+          'Práctica: publicas tu web y compartes tu link',
+        ],
+      },
+    ],
+    pricingTiers: [
+      { label: 'Inscritos en el ciclo', price: 35 },
+      { label: 'Público general', price: 45 },
+    ],
+    externalSyllabusUrl: 'https://canva.link/7me7o7xr0pd35gr',
+    formUrl: 'https://forms.gle/Tx1EMMUVuxk4HfVJ8',
+    contactPhones: ['+51 946 765 063'],
+  },
+  {
     id: 'ii-derecho-empresarial-gestion-legal',
-    heroOrder: 1,
     cover: empresarialIICover,
     syllabusImage: empresarialIITemario,
     name: 'II Curso Práctico en Derecho Empresarial & Gestión Legal de Negocios',
     area: 'Corporativo',
     summary: 'Previene riesgos laborales, negocia contratos empresariales y constituye una empresa con seguridad jurídica, con un enfoque práctico.',
     description:
-      'Si quieres emprender, trabajar con empresas o fortalecer tu perfil en el mundo corporativo: en 3 noches de formación aprenderás a prevenir riesgos laborales, negociar contratos empresariales y constituir una empresa con seguridad jurídica, de la mano de especialistas.',
+      'Curso grabado de 3 noches con especialistas: aprenderás a prevenir riesgos laborales, negociar contratos empresariales y constituir una empresa con seguridad jurídica, con un enfoque práctico.',
     startDate: '2026-11-17',
-    duration: '3 noches',
-    modality: 'Online en vivo',
+    duration: '3 sesiones',
+    modality: 'Grabado',
     sessions: 3,
     price: 35,
     currency: 'PEN',
-    featured: true,
+    featured: false,
     level: 'Intermedio',
+    isRecorded: true,
     benefits: [
-      'Acceso a las 3 sesiones en vivo',
-      'Grabaciones para repasar las clases',
+      'Acceso a las 3 sesiones grabadas',
       'Material autorizado por los ponentes',
       'Bibliografía complementaria',
-      'Constancia de participación a nombre de Foro Legal',
-      'Formación práctica con especialistas en cada materia',
+      'Constancia de participación incluida',
     ],
-    schedule: [
-      {
-        date: 'Martes 17 de noviembre',
-        time: '9:00 p. m. – 10:30 p. m.',
-        topic: 'Derecho laboral para empresas y emprendedores: contrata sin riesgos',
-        speaker: 'Dr. Lucas Plada',
-      },
-      {
-        date: 'Miércoles 18 de noviembre',
-        time: '9:00 p. m. – 10:30 p. m.',
-        topic: 'Contratos empresariales y financieros: préstamos, garantías y compraventa de empresas',
-        speaker: 'Dr. Gerardo Guzmán',
-      },
-      {
-        date: 'Jueves 19 de noviembre',
-        time: '9:00 p. m. – 10:30 p. m.',
-        topic: 'Constituye tu empresa de principio a fin: sociedad, minuta, inscripción en SUNARP, actas y poderes',
-        speaker: 'Dra. Rosa Milagros Chancafe',
-      },
-    ],
-    pricingTiers: [
-      { label: 'Estudiantes', price: 30 },
-      { label: 'Público general', price: 35 },
+    contentModules: [
+      'Derecho laboral para empresas y emprendedores: contrata sin riesgos — Dr. Lucas Plada',
+      'Contratos empresariales y financieros: préstamos, garantías y compraventa de empresas — Dr. Gerardo Guzmán',
+      'Constituye tu empresa de principio a fin: sociedad, minuta, inscripción en SUNARP, actas y poderes — Dra. Rosa Milagros Chancafe',
     ],
     externalSyllabusUrl: 'https://canva.link/ihdwjy8sxv9z0iq',
-    formUrl: 'https://forms.gle/naVbRg7yPBcJ4SRr6',
+    contactPhones: ['+51 946 765 063'],
+  },
+  {
+    id: 'taller-derecho-inmobiliario-contratos',
+    cover: inmobiliarioCover,
+    syllabusImage: inmobiliarioTemario,
+    name: 'Taller Práctico: Derecho Inmobiliario y Contratos',
+    area: 'Contratos',
+    summary: 'Maneja con seguridad los contratos que más se firman: promesa de compraventa, compraventa de inmueble y arrendamiento.',
+    description:
+      'Aprende a manejar con seguridad los contratos que más se firman en el día a día: promesa de compraventa, compraventa de inmueble y arrendamiento. Un taller 100% práctico con el abogado Iván Palacios, con modelos editables que podrás usar.',
+    startDate: '2026-11-04',
+    duration: '2 horas',
+    modality: 'Grabado',
+    sessions: 1,
+    price: 20,
+    currency: 'PEN',
+    featured: false,
+    level: 'Introductorio',
+    isRecorded: true,
+    benefits: [
+      'Grabación de la sesión',
+      'Modelos de contratos editables',
+      'Material complementario',
+      'Constancia de participación incluida',
+    ],
+    contentModules: [
+      'Apertura con un caso real',
+      'Promesa de compraventa y arras',
+      'Compraventa de inmueble',
+      'Arrendamiento',
+      'La partida registral',
+      'Cláusulas que sirven en cualquier contrato',
+      'Preguntas y cierre',
+    ],
+    externalSyllabusUrl: 'https://canva.link/meh4lmbcu4yl3jm',
     contactPhones: ['+51 946 765 063'],
   },
   {
@@ -159,51 +291,6 @@ export const courses: Course[] = [
       '"Cara a cara con el Juez: litigación oral para ganar en la sala de audiencias" (El Juzgamiento) — Benji Espinoza',
     ],
     externalSyllabusUrl: 'https://canva.link/0n1jnxcnp69nxuq',
-    contactPhones: ['+51 946 765 063'],
-  },
-  {
-    id: 'taller-derecho-inmobiliario-contratos',
-    heroOrder: 2,
-    cover: inmobiliarioCover,
-    syllabusImage: inmobiliarioTemario,
-    name: 'Taller Práctico: Derecho Inmobiliario y Contratos',
-    area: 'Contratos',
-    summary: 'Maneja con seguridad los contratos que más se firman: promesa de compraventa, compraventa de inmueble y arrendamiento.',
-    description:
-      'Aprende a manejar con seguridad los contratos que más se firman en el día a día: promesa de compraventa, compraventa de inmueble y arrendamiento. Un taller 100% práctico con el abogado Iván Palacios, con modelos editables que podrás usar.',
-    startDate: '2026-11-04',
-    duration: '2 horas',
-    modality: 'Online en vivo',
-    sessions: 1,
-    price: 20,
-    currency: 'PEN',
-    featured: false,
-    level: 'Introductorio',
-    benefits: [
-      'Grabación de la sesión',
-      'Modelos de contratos editables',
-      'Material complementario',
-      'Constancia de participación a nombre de Foro Legal',
-    ],
-    schedule: [
-      {
-        date: 'Miércoles 4 de noviembre',
-        time: '8:00 p. m. – 10:00 p. m.',
-        topic: 'Taller práctico en vivo por Google Meet, con modelos de contratos editables',
-        speaker: 'Iván Palacios',
-      },
-    ],
-    contentModules: [
-      'Apertura con un caso real',
-      'Promesa de compraventa y arras',
-      'Compraventa de inmueble',
-      'Arrendamiento',
-      'La partida registral',
-      'Cláusulas que sirven en cualquier contrato',
-      'Preguntas y cierre',
-    ],
-    externalSyllabusUrl: 'https://canva.link/meh4lmbcu4yl3jm',
-    formUrl: 'https://forms.gle/HTVqENr2gnMhhMb2A',
     contactPhones: ['+51 946 765 063'],
   },
   {
@@ -340,4 +427,4 @@ export const courses: Course[] = [
   },
 ];
 
-export const courseAreas: CourseArea[] = ['Corporativo', 'Compliance', 'Contratos', 'Práctica Judicial', 'Penal'];
+export const courseAreas: CourseArea[] = ['Corporativo', 'Compliance', 'Contratos', 'Práctica Judicial', 'Penal', 'Tecnología e IA'];

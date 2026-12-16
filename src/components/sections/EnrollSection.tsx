@@ -61,9 +61,9 @@ function LiveCourse({ course, onSyllabus }: CardProps) {
             </summary>
             <ol className="mt-2 space-y-2">
               {course.schedule.map((s) => (
-                <li key={s.date} className="border-l-2 border-coral/40 pl-3 text-ink-muted">
+                <li key={`${s.date}-${s.time}`} className="border-l-2 border-coral/40 pl-3 text-ink-muted">
                   <span className="font-semibold text-ink">{s.date}</span> · {s.time}
-                  <span className="block">{s.speaker}</span>
+                  <span className="block">{s.speaker ?? s.topic}</span>
                 </li>
               ))}
             </ol>
