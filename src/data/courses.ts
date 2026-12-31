@@ -15,12 +15,14 @@ import empresarialIICover from '../assets/curso-empresarial-ii.jpg';
 import empresarialIITemario from '../assets/temario-empresarial-ii.jpg';
 import inmobiliarioCover from '../assets/curso-inmobiliario-contratos.jpg';
 import inmobiliarioTemario from '../assets/temario-inmobiliario-contratos.jpg';
+import inversionesCover from '../assets/curso-inversiones.jpg';
+import inversionesTemario from '../assets/temario-inversiones.jpg';
 import claudeCover from '../assets/curso-claude-ia.jpg';
 import claudeTemario from '../assets/temario-claude-ia.jpg';
 import contratosEmpCover from '../assets/curso-contratos-empresariales.jpg';
 import contratosEmpTemario from '../assets/temario-contratos-empresariales.jpg';
 
-export type CourseArea = 'Corporativo' | 'Compliance' | 'Contratos' | 'Práctica Judicial' | 'Penal' | 'Tecnología e IA';
+export type CourseArea = 'Corporativo' | 'Compliance' | 'Contratos' | 'Práctica Judicial' | 'Penal' | 'Tecnología e IA' | 'Finanzas';
 
 export interface ScheduleSession {
   date: string; // texto a mostrar, ej. "29 de julio"
@@ -196,6 +198,41 @@ export const courses: Course[] = [
     ],
     externalSyllabusUrl: 'https://canva.link/7me7o7xr0pd35gr',
     formUrl: 'https://forms.gle/Tx1EMMUVuxk4HfVJ8',
+    contactPhones: ['+51 946 765 063'],
+  },
+  {
+    id: 'taller-inversiones-desde-cero',
+    cover: inversionesCover,
+    syllabusImage: inversionesTemario,
+    name: 'Taller Práctico: Inversiones desde Cero',
+    area: 'Finanzas',
+    summary: 'Da el paso del ahorro a la inversión: cuentas de ahorro, depósitos a plazo fijo y fondos mutuos, con un caso práctico.',
+    description:
+      'Taller grabado para empezar a invertir desde cero, con Leonardo Díaz, en alianza con Leo Finanzas. Verás cuentas de ahorro, depósitos a plazo fijo y fondos mutuos, y descubrirás tu perfil de inversionista.',
+    startDate: '2026-12-05',
+    duration: '2 horas',
+    modality: 'Grabado',
+    sessions: 1,
+    price: 30,
+    currency: 'PEN',
+    featured: false,
+    level: 'Introductorio',
+    isRecorded: true,
+    benefits: [
+      'Grabación de la sesión (acceso por 6 meses)',
+      'Test de perfil de inversionista',
+      'Caso práctico: ¿qué harías con S/ 10,000?',
+      'Constancia de participación incluida',
+    ],
+    contentModules: [
+      'Del ahorro a la inversión',
+      'Cuentas de ahorro',
+      'Caso: ¿qué harías con S/ 10,000?',
+      'Depósitos a plazo fijo',
+      'Test de perfil de inversionista',
+      'Fondos mutuos',
+      'Mito o realidad, preguntas y cierre',
+    ],
     contactPhones: ['+51 946 765 063'],
   },
   {
@@ -427,4 +464,4 @@ export const courses: Course[] = [
   },
 ];
 
-export const courseAreas: CourseArea[] = ['Corporativo', 'Compliance', 'Contratos', 'Práctica Judicial', 'Penal', 'Tecnología e IA'];
+export const courseAreas: CourseArea[] = ['Corporativo', 'Compliance', 'Contratos', 'Práctica Judicial', 'Penal', 'Tecnología e IA', 'Finanzas'];
