@@ -213,7 +213,7 @@ export const courses: Course[] = [
     duration: '2 horas',
     modality: 'Grabado',
     sessions: 1,
-    price: 30,
+    price: 20,
     currency: 'PEN',
     featured: false,
     level: 'Introductorio',
