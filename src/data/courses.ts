@@ -100,7 +100,7 @@ export const courses: Course[] = [
     summary: 'Aprende a crear tus videos para TikTok y Reels y tu propia página web con Claude, la IA de Anthropic, paso a paso y en vivo.',
     description:
       '¿Quieres crear contenido y tener tu propia web sin pagarle a un editor ni a un programador? Aprende a hacerlo con Claude, la IA de Anthropic, paso a paso y en vivo. No necesitas experiencia previa. Al terminar tendrás tu video editado y listo para TikTok o Reels, y tu página web publicada, con un link para compartir.',
-    startDate: '2026-12-27',
+    startDate: '2027-01-03',
     duration: 'Full day · 2 sesiones',
     modality: 'Online en vivo',
     sessions: 2,
@@ -124,7 +124,7 @@ export const courses: Course[] = [
     ],
     schedule: [
       {
-        date: 'Domingo 27 de diciembre',
+        date: 'Domingo 3 de enero',
         time: '10:00 a. m. – 12:00 m.',
         topic: 'Sesión 1 · Tus videos con IA',
         topics: [
@@ -136,7 +136,7 @@ export const courses: Course[] = [
         ],
       },
       {
-        date: 'Domingo 27 de diciembre',
+        date: 'Domingo 3 de enero',
         time: '1:00 p. m. – 3:00 p. m.',
         topic: 'Sesión 2 · Tu página web con IA',
         topics: [
@@ -149,7 +149,7 @@ export const courses: Course[] = [
       },
     ],
     pricingTiers: [
-      { label: 'Inscritos en el ciclo', price: 35 },
+      { label: 'Alumnos de Foro Legal', price: 35 },
       { label: 'Público general', price: 45 },
     ],
     externalSyllabusUrl: 'https://canva.link/7me7o7xr0pd35gr',
